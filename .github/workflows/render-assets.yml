@@ -18,7 +18,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
       - name: Install Playwright (test only)
         working-directory: tests
         run: |
@@ -27,12 +27,21 @@ jobs:
       - name: Render cover and gameplay screenshots
         working-directory: tests
         run: |
-          node cover.js
-          node shots.js
-      - name: Commit images
+          set +e
+          : > ../render.log
+          node cover.js >> ../render.log 2>&1; echo "cover exit $?" >> ../render.log
+          node shots.js >> ../render.log 2>&1; echo "shots exit $?" >> ../render.log
+          ls -la ../cover.png ../screenshots >> ../render.log 2>&1
+          exit 0
+      - name: Assemble game zip, commit assets and log
         run: |
+          set +e
+          echo "--- zip" >> render.log
+          cat zip-parts/part-0.b64 zip-parts/part-1.b64 zip-parts/part-2.b64 zip-parts/part-3.b64 zip-parts/part-4.b64 zip-parts/part-5.b64 | base64 -d > ballast-bay.zip; echo "zip exit $?" >> render.log
+          sha256sum ballast-bay.zip >> render.log 2>&1
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add cover.png screenshots
-          git commit -m "Add cover image and gameplay screenshots from real gameplay"
+          git add -A cover.png screenshots ballast-bay.zip render.log
+          git commit -m "Add cover, gameplay screenshots, assembled game zip and render log"
+          git pull --rebase origin main
           git push origin HEAD:main
