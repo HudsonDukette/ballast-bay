@@ -16,6 +16,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Assemble game zip and unpack the game for screenshots
+        run: |
+          set -e
+          cat zip-parts/part-0.b64 zip-parts/part-1.b64 zip-parts/part-2.b64 zip-parts/part-3.b64 zip-parts/part-4a.b64 zip-parts/part-4b.b64 zip-parts/part-5a.b64 zip-parts/part-5b.b64 | tr -d '\n' | base64 -d > ballast-bay.zip
+          sha256sum ballast-bay.zip
+          ls -l ballast-bay.zip
+          unzip -o -q ballast-bay.zip -d .
+          ls -l index.html style.css levels.js game.js
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -33,15 +41,12 @@ jobs:
           node shots.js >> ../render.log 2>&1; echo "shots exit $?" >> ../render.log
           ls -la ../cover.png ../screenshots >> ../render.log 2>&1
           exit 0
-      - name: Assemble game zip, commit assets and log
+      - name: Commit assets and log
         run: |
           set +e
-          echo "--- zip" >> render.log
-          cat zip-parts/part-0.b64 zip-parts/part-1.b64 zip-parts/part-2.b64 zip-parts/part-3.b64 zip-parts/part-4.b64 zip-parts/part-5.b64 | base64 -d > ballast-bay.zip; echo "zip exit $?" >> render.log
-          sha256sum ballast-bay.zip >> render.log 2>&1
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A cover.png screenshots ballast-bay.zip render.log
-          git commit -m "Add cover, gameplay screenshots, assembled game zip and render log"
+          git commit -m "Update cover, gameplay screenshots, assembled game zip and render log"
           git pull --rebase origin main
           git push origin HEAD:main
