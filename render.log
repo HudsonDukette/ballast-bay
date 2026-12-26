@@ -1,0 +1,22 @@
+cover.png written
+cover exit 0
+page.goto: net::ERR_FILE_NOT_FOUND at file:///home/runner/work/ballast-bay/ballast-bay/index.html
+Call log:
+  - navigating to "file:///home/runner/work/ballast-bay/ballast-bay/index.html", waiting until "load"
+
+    at /home/runner/work/ballast-bay/ballast-bay/tests/shots.js:38:14 {
+  log: [
+    '  - navigating to "file:///home/runner/work/ballast-bay/ballast-bay/index.html", waiting until "load"'
+  ],
+  name: 'Error'
+}
+shots exit 1
+-rw-r--r-- 1 runner runner 171794 Dec 26 19:50 ../cover.png
+
+../screenshots:
+total 8
+drwxr-xr-x 2 runner runner 4096 Dec 26 19:50 .
+drwxr-xr-x 8 runner runner 4096 Dec 26 19:50 ..
+--- zip
+zip exit 0
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ballast-bay.zip
