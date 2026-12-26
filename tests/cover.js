@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
 const path = require('path');
 (async () => {
   const ROOT = path.resolve(__dirname, '..');
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ['--no-sandbox'] });
   const page = await browser.newPage({ viewport: { width: 630, height: 500 }, deviceScaleFactor: 1 });
   await page.goto('file://' + path.join(ROOT, 'tools', 'cover.html'));
   await page.waitForTimeout(250);

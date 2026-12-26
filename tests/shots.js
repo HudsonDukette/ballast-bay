@@ -29,7 +29,7 @@ async function dragCrate(page, id, q, hold) {
 }
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ['--no-sandbox'] });
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
   const page = await ctx.newPage();
   const errors = [];
@@ -42,6 +42,7 @@ async function dragCrate(page, id, q, hold) {
 
   // 1. Title
   await page.screenshot({ path: path.join(OUT, '01-title.png') });
+  console.log('shot 1 done');
 
   // 2. Level select
   await page.click('#btn-select');
@@ -49,6 +50,7 @@ async function dragCrate(page, id, q, hold) {
   await page.mouse.move(640, 690);
   await page.waitForTimeout(150);
   await page.screenshot({ path: path.join(OUT, '02-level-select.png') });
+  console.log('shot 2 done');
 
   // 3. Level 11 Windward: drag a crate with the ghost visible over the hold
   await page.evaluate(() => window.BallastBay.startLevel(11));
@@ -71,6 +73,7 @@ async function dragCrate(page, id, q, hold) {
   await page.screenshot({ path: path.join(OUT, '03-windward-drag.png') });
   await page.mouse.up();
   await page.waitForTimeout(120);
+  console.log('shot 3 done');
 
   // 4. Level 23 Waterline: all crates placed, hold ring filling (all four hazards)
   await page.evaluate(() => window.BallastBay.startLevel(23));
